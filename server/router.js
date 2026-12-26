@@ -299,7 +299,8 @@ export async function startWindow(delay = env('START_MS', 30_000)) {
 }
 
 // Reads only this laptop's own network addresses (nothing is sent) to notice a reconnect.
-const addresses = () => Object.values(os.networkInterfaces()).flat()
+const interfaces = () => { try { return Object.values(os.networkInterfaces()); } catch { return []; } }; // Android can refuse this
+const addresses = () => interfaces().flat()
   .filter((a) => a && a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254.')).map((a) => a.address).sort();
 
 export function watchRouter(options) {

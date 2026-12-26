@@ -27,7 +27,11 @@ public class MainActivity extends Activity {
     web.getSettings().setMediaPlaybackRequiresUserGesture(false);
     web.setWebViewClient(new WebViewClient() {
       @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
-        if (r.isForMainFrame()) v.postDelayed(() -> v.loadUrl(URL), 1000); // server still starting
+        if (!r.isForMainFrame()) return;
+        v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><h3>Starting AgentCall…</h3>"
+            + "<p>If this stays for more than 30 seconds, send a screenshot.</p><pre style='white-space:pre-wrap'>"
+            + android.text.TextUtils.htmlEncode(log()) + "</pre>", "text/html", "utf-8", null);
+        v.postDelayed(() -> v.loadUrl(URL), 3000);
       }
     });
     web.setWebChromeClient(new WebChromeClient() {
@@ -38,6 +42,14 @@ public class MainActivity extends Activity {
     });
     setContentView(web);
     web.loadUrl(URL);
+  }
+
+  private String log() {
+    try {
+      byte[] b = java.nio.file.Files.readAllBytes(new java.io.File(getFilesDir(), "app/node.log").toPath());
+      int from = Math.max(0, b.length - 4000);
+      return new String(b, from, b.length - from, "UTF-8");
+    } catch (java.io.IOException e) { return "The server has not written anything yet."; }
   }
 
   @Override protected void onActivityResult(int req, int res, Intent d) {
