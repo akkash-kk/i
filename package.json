@@ -1,0 +1,29 @@
+{
+  "name": "agentcall-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite build && node server/index.js",
+    "server": "node server/index.js",
+    "web": "vite",
+    "build": "vite build",
+    "test": "node test/e2e.mjs",
+    "test:auto": "node test/autocall.mjs",
+    "test:sip": "node test/sip-ims.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "playwright-core": "^1.50.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  }
+}
